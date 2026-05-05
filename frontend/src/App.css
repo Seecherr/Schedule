@@ -1,0 +1,307 @@
+/* ====== Animations ====== */
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-enter {
+  animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ====== Split Layout for Onboarding (Ping Pong) ====== */
+.split-layout {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.split-left,
+.split-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem;
+}
+
+@media (max-width: 768px) {
+  .split-layout {
+    flex-direction: column !important;
+    height: auto;
+    min-height: 100vh;
+  }
+  .split-left {
+    padding: 6rem 1.5rem 2rem 1.5rem;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+  .split-right {
+    display: none;
+  }
+  .huge-title {
+    font-size: 2.2rem !important;
+  }
+}
+
+/* ====== Minimalist Auth Design ====== */
+.minimal-auth-container {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+.minimal-auth-container p {
+  font-size: 1.4rem;
+  color: #86868b;
+  margin-bottom: 4rem;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .minimal-auth-container p {
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+  }
+}
+
+.minimal-form {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.minimal-input {
+  width: 100%;
+  height: 68px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 0 32px;
+  font-size: 1.2rem;
+  color: #1d1d1f;
+  outline: none;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 640px) {
+  .minimal-input {
+    height: 56px;
+    font-size: 1rem;
+    padding: 0 24px;
+    border-radius: 20px;
+  }
+}
+
+.minimal-input:focus {
+  background: rgba(255, 255, 255, 0.95);
+  transform: scale(1.05);
+  box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.12);
+  border-color: rgba(255, 255, 255, 1);
+}
+
+.minimal-input::placeholder {
+  color: #86868b;
+  font-weight: 500;
+}
+
+.minimal-button {
+  width: 100%;
+  height: 68px;
+  border-radius: 34px;
+  border: none;
+  background: #000000;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 1rem;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 640px) {
+  .minimal-button {
+    height: 56px;
+    font-size: 1.05rem;
+    border-radius: 28px;
+  }
+}
+
+.minimal-button:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.4);
+}
+
+.minimal-button:disabled {
+  background: #d2d2d7;
+  color: #8e8e93;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.message-error {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* ====== Huge Title & Input ====== */
+.huge-title {
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+}
+
+@media (max-width: 640px) {
+  .huge-title {
+    font-size: 2.8rem;
+  }
+}
+
+.huge-input {
+  width: 100%;
+  font-size: 3.5rem;
+  padding: 1rem 0;
+  border: none;
+  border-bottom: 3px solid #e5e5e5;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  transition: all 0.3s;
+  font-weight: 600;
+}
+
+.huge-input:focus {
+  border-bottom-color: var(--accent-primary);
+  transform: scale(1.01);
+}
+
+.huge-input::placeholder {
+  color: #d1d1d6;
+  font-weight: 400;
+}
+
+/* ====== Pill Button (for onboarding) ====== */
+.pill-button {
+  height: 60px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, var(--accent-primary) 0%, #7c3aed 100%);
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  padding: 0 48px;
+}
+
+.pill-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4);
+}
+
+.pill-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ====== Shiny Button Effect ====== */
+.shiny-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.shiny-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.25) 50%, transparent 100%);
+  animation: shiny-sweep 3s ease-in-out infinite;
+}
+
+@keyframes shiny-sweep {
+  0% { left: -100%; }
+  50% { left: 100%; }
+  100% { left: 100%; }
+}
+
+/* ====== Send Button (for onboarding nav) ====== */
+.send-button {
+  padding: 16px 32px;
+  border-radius: 24px;
+  border: none;
+  background: #1d1d1f;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.send-button:hover {
+  transform: translateY(-2px);
+}
+
+/* ====== Role Toggle (segmented control) ====== */
+.role-toggle {
+  display: flex;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 6px;
+  gap: 4px;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.role-toggle button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: transparent;
+  color: #86868b;
+}
+
+.role-toggle button.active {
+  background: white;
+  color: var(--accent-primary);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}

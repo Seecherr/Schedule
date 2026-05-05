@@ -1,0 +1,31 @@
+.animated-gradient-text {
+    position: relative;
+    display: inline-block;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+}
+
+.text-content {
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: gradient-animation linear infinite;
+}
+
+.gradient-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-size: 200% auto;
+    animation: gradient-animation linear infinite;
+    filter: blur(10px);
+    opacity: 0.5;
+}
+
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
